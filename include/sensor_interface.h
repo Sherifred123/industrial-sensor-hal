@@ -43,3 +43,4 @@ static inline sensor_error_t sensor_read_temp(sensor_dev_t *dev, int16_t *temp_o
 }
 
 #endif /* SENSOR_INTERFACE_H */
+/* Industrial Decoupled Sensor HAL - Thread-Safe & Abstracted Device Driver Ops */
