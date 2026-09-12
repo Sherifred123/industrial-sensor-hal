@@ -7,6 +7,10 @@
 #ifndef NTC_LUT_H
 #define NTC_LUT_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include "sensor_interface.h"
 
 typedef struct {
@@ -15,5 +19,9 @@ typedef struct {
 } ntc_lut_point_t;
 
 int16_t ntc_interpolate_temperature(uint16_t adc_reading);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* NTC_LUT_H */

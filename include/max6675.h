@@ -7,6 +7,10 @@
 #ifndef MAX6675_H
 #define MAX6675_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include "sensor_interface.h"
 
 typedef struct {
@@ -14,8 +18,10 @@ typedef struct {
     uint8_t cs_pin;
 } max6675_config_t;
 
-extern const sensor_driver_ops_t max6675_driver_ops;
-
 sensor_error_t max6675_parse_raw_data(uint16_t raw_spi_word, int16_t *temp_celsius_x10);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* MAX6675_H */

@@ -7,8 +7,13 @@
 #ifndef SENSOR_INTERFACE_H
 #define SENSOR_INTERFACE_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 typedef enum {
     SENSOR_OK = 0,
@@ -32,15 +37,8 @@ struct sensor_dev_s {
     void *hardware_config;
 };
 
-static inline sensor_error_t sensor_init(sensor_dev_t *dev) {
-    if (!dev || !dev->ops || !dev->ops->init) return SENSOR_ERR_NULL_PTR;
-    return dev->ops->init(dev);
+#ifdef __cplusplus
 }
-
-static inline sensor_error_t sensor_read_temp(sensor_dev_t *dev, int16_t *temp_out) {
-    if (!dev || !dev->ops || !dev->ops->read_temp_celsius_x10) return SENSOR_ERR_NULL_PTR;
-    return dev->ops->read_temp_celsius_x10(dev, temp_out);
-}
+#endif
 
 #endif /* SENSOR_INTERFACE_H */
-/* Industrial Decoupled Sensor HAL - Thread-Safe & Abstracted Device Driver Ops */
