@@ -17,7 +17,7 @@ jobs:
     - name: Set up GCC Compiler
       run: sudo apt-get update && sudo apt-get install -y gcc make
 
-    - name: Build and Run Sensor HAL Tests
+    - name: Compile and Run Sensor HAL Tests
       run: |
-        make clean
-        make
+        gcc -Wall -Wextra -Werror -std=c99 -Iinclude src/max6675.c src/ds18b20.c src/ntc_lut.c tests/test_sensors.c -o test_sensors
+        ./test_sensors
