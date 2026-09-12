@@ -28,8 +28,8 @@ void test_ds18b20(void) {
     printf("[TEST] DS18B20 Scratchpad Parsing & Dallas CRC8... ");
     int16_t temp = 0;
 
-    /* Real 25.0625°C raw scratchpad packet with valid CRC8 (0x6C) */
-    uint8_t valid_packet[9] = { 0x91, 0x01, 0x4B, 0x46, 0x7F, 0xFF, 0x0C, 0x10, 0x6C };
+    /* Real 25.0625°C raw scratchpad packet with valid CRC8 (0x70) */
+    uint8_t valid_packet[9] = { 0x91, 0x01, 0x4B, 0x46, 0x7F, 0xFF, 0x0C, 0x10, 0x70 };
     assert(ds18b20_parse_scratchpad(valid_packet, &temp) == SENSOR_OK);
     assert(temp == 250); /* 25.0 C */
 
